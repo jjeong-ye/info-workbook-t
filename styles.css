@@ -715,3 +715,56 @@ details.trouble[open] summary { border-bottom: 1px solid var(--line); margin-bot
   font-size: .75rem;
   white-space: nowrap;
 }
+
+
+/* ===== 피지컬 컴퓨팅 개편: 큰 주제 + 접기/펼치기 ===== */
+.assessment-banner{grid-column:1/-1;background:#fff9e8;border:2.5px dashed var(--ink);border-radius:var(--radius);padding:24px 28px;text-align:center;box-shadow:4px 4px 0 var(--line);cursor:default}
+.assessment-banner h3{margin:5px 0;font-size:1.35rem}.assessment-banner p{margin:0;color:var(--ink-soft)}.assessment-kicker{font-weight:800;color:#8a5d17}
+.accordion-guide{background:#f5f3eb;border:2px solid var(--line);border-radius:12px;padding:11px 15px;margin:0 0 14px;color:var(--ink-soft)}
+.topic-section{background:var(--panel);border:2px solid var(--ink);border-radius:var(--radius);margin:0 0 14px;box-shadow:4px 4px 0 var(--line);overflow:hidden}
+.topic-section>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:17px 20px;cursor:pointer;background:#fff;user-select:none}.topic-section>summary::-webkit-details-marker{display:none}.topic-section[open]>summary{border-bottom:2px solid var(--ink);background:var(--micro-soft)}
+.section-letter{display:inline-grid;place-items:center;width:36px;height:36px;border:2px solid var(--ink);border-radius:50%;background:var(--micro);color:#fff;font-family:var(--serif);font-weight:800;flex:0 0 auto}.section-summary-text{display:flex;flex-direction:column;line-height:1.35}.section-summary-text b{font-family:var(--serif);font-size:1.15rem}.section-summary-text small{color:var(--ink-soft);font-size:.85rem;margin-top:4px}.section-arrow{margin-left:auto;font-size:1.3rem;transition:transform .2s}.topic-section[open] .section-arrow{transform:rotate(180deg)}
+.section-body{padding:20px 22px 22px}.section-body p:first-child{margin-top:0}.concept-box,.hook,.activity,.trouble-card,.submit-note{border:2px solid var(--line);border-radius:12px;padding:14px 16px;margin:13px 0}.concept-box{background:#eef5ef;border-left:6px solid var(--micro)}.hook{background:#fff8e7;border-left:6px solid var(--accent)}.activity{background:#fff;border-left:6px solid #8f6bba}.activity>b:first-child{display:block;margin-bottom:8px}.trouble-card{background:#fff2ec;border-left:6px solid var(--no)}.submit-note{background:#eef2ff;border-left:6px solid #5468b6}
+.flow-strip{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:16px 0}.flow-strip span{background:#fff;border:2px solid var(--ink);border-radius:999px;padding:7px 12px;font-weight:700}.flow-strip b{font-size:1.15rem}.mini-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0}.mini-grid>div{background:#fff;border:2px solid var(--line);border-radius:10px;padding:11px 13px}.word-bank{background:#fff7e6;border:2px dashed #9b7a47;border-radius:10px;padding:12px 15px;text-align:center;font-weight:700;margin:12px 0}
+.teacher-inline{margin:16px 0 2px;background:#fff4cf;border:2px solid #a56f16;border-left:7px solid #d8962e;border-radius:12px;padding:14px 16px;box-shadow:2px 2px 0 #d4be8c}.teacher-inline-title{font-family:var(--serif);font-size:1.02rem;font-weight:800;margin-bottom:7px;color:#68470c}.teacher-inline p{margin:6px 0}.teacher-inline b{color:#563b0a}
+.topic-wrapup{background:#eef5ef;border:2px solid var(--ink);border-radius:var(--radius);padding:18px 20px;margin:18px 0;box-shadow:4px 4px 0 var(--line)}.physical-savebar{margin-top:18px}.pdf-btn{font-weight:800;background:#f2efe2}
+.profile-modal{position:fixed;inset:0;z-index:9999;background:rgba(25,25,22,.58);display:grid;place-items:center;padding:20px}.profile-card{width:min(520px,100%);background:#fffdf5;border:3px solid var(--ink);border-radius:18px;padding:24px;box-shadow:8px 8px 0 var(--ink)}.profile-card h3{font-family:var(--serif);font-size:1.35rem;margin:0 0 4px}.profile-card p{color:var(--ink-soft);margin-top:0}.profile-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.profile-grid label{font-weight:700}.profile-grid input{display:block;width:100%;margin-top:5px;padding:9px 10px;border:2px solid var(--line);border-radius:9px;font:inherit;background:white}.profile-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.profile-actions button{border:2px solid var(--ink);border-radius:999px;padding:8px 15px;background:white;font:inherit;font-weight:700;cursor:pointer}.profile-actions [data-go]{background:var(--brand);color:#fff}
+@media(max-width:640px){.section-body{padding:16px 15px}.topic-section>summary{padding:14px}.profile-grid{grid-template-columns:1fr}.flow-strip{justify-content:flex-start}}
+
+/* ---------- 학생용/교사용 구분 ---------- */
+.student-site .top-title span { color: var(--brand); }
+.teacher-site .top-title span { color: #b36a23; }
+.teacher-site .top { box-shadow: inset 0 -4px 0 rgba(238,138,79,.22); }
+.teacher-site .teacher-inline { border-left-width: 6px; }
+.physical-savebar.pdf-only { justify-content: flex-end; }
+.design-card .mini-in.wide { width: 100%; min-width: 0; }
+.design-card .tbl td:last-child { width: 66%; }
+
+/* 피지컬 큰 주제 핵심 정리도 소주제처럼 접기·펼치기 */
+.topic-wrapup-section > summary { background: #eef5ef; }
+.topic-wrapup-section[open] > summary { background: #e2eee5; }
+.topic-wrapup-section .section-letter { background: #4f7559; }
+
+/* ===== 프로그래밍 01~09 개편 ===== */
+.topic-section.entry{box-shadow:0 3px 0 #cfdccb;border-color:#3b433c}
+.topic-section.entry>summary{background:#fbfdf9}
+.topic-section.entry[open]>summary{background:var(--brand-soft);border-bottom-color:#3b433c}
+.topic-section.entry .section-letter{background:var(--entry);border-color:#3b433c}
+.topic-section.entry .concept-box{background:#f0f7ed;border-left-color:var(--entry)}
+.topic-section.entry .activity{border-left-color:#688e72}
+.topic-section.entry .hook{border-left-color:#d6a936}
+.topic-wrapup-section.entry>summary{background:#eef6eb}
+.topic-wrapup-section.entry[open]>summary{background:#e2f0df}
+.topic-wrapup-section.entry .section-letter{background:#3f7650}
+.mini-in.wide{width:100%;min-width:0}
+select.mini-in{min-height:43px;background:#fff}
+.tbl .mini-in{width:100%;min-width:70px}
+.topic-section.entry .code{font-size:.95rem;line-height:1.65}
+@media(max-width:640px){.tbl{font-size:.9rem}.tbl th,.tbl td{padding:7px}}
+
+
+/* Programming teacher answer / acceptable-response cards */
+.teacher-answer{margin:10px 0 2px;background:#f7fbff;border:1px solid #9bbad0;border-left:5px solid #4f86a8;border-radius:10px;padding:11px 13px;color:#263b49}
+.teacher-answer-title{font-weight:800;margin-bottom:6px;color:#2b5872}
+.teacher-answer p{margin:5px 0;font-size:.9rem;line-height:1.55}
+@media print{.teacher-answer{break-inside:avoid}}
